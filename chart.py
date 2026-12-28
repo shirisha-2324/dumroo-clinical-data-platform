@@ -1,0 +1,13 @@
+import pandas as pd, matplotlib.pyplot as plt
+r=pd.read_csv('output/cohort.csv')
+print('n',len(r))
+print(r[['baseline_hba1c','followup_hba1c','change']].describe().to_string())
+plt.figure(figsize=(7,5))
+plt.scatter(r.baseline_hba1c,r.followup_hba1c,alpha=.6)
+plt.plot([2,10],[2,10],'r--')
+plt.xlabel('Baseline HbA1c'); plt.ylabel('Follow-up HbA1c (6-12 months)')
+plt.title('Metformin cohort: HbA1c change')
+plt.tight_layout(); plt.savefig('output/hba1c_scatter.png',dpi=200)
+r.groupby('gender').change.agg(['count','mean']).to_csv('output/by_gender.csv')
+print(r.groupby('gender').change.agg(['count','mean']))
+print('saved chart')
